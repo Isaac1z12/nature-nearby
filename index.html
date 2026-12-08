@@ -304,7 +304,7 @@
       candidatesLabel:"地点候选",
       mapLabel:"地图",
       mapFallback:"这台设备上地图没能加载出来，下面的列表照样能用——每一处都带距离和导航链接。",
-      footer:'自然要素、观景点与地名数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，经 Nominatim 地名搜索与 Overpass 查询；天气与日出日落数据来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>。距离为直线距离；名称、海拔等信息以当地地图标注为准，偏远地区可能不完整。',
+      footer:'自然要素、观景点与地名数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，经 Nominatim 地名搜索与 Overpass 查询；天气与日出日落数据来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>；常用数据服务连不上时，备用数据来自 <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0）。距离为直线距离；名称、海拔等信息以当地地图标注为准，偏远地区可能不完整。',
       all:"全部",
       statusInitial:"选一个地点开始。数据来自 OpenStreetMap，全球覆盖。",
       emptyNoCenterTitle:"先选一个地方。",
@@ -320,9 +320,12 @@
       operator:"管理方：{name}",
       meters:"{n} 米",
       loadingNature:"正在找 <b>{label}</b> 周围 {km} km 的自然……（全球数据查询，有时要等十几秒）",
+      loadingFallback:"常用数据服务连不上，正在改用备用数据（Wikidata）查找附近的著名自然地标……",
       queryFailed:"查询失败：数据服务暂时连不上。过一会儿再试，或换个半径重试。",
       found:"<b>{label}</b> 周围 {km} km 内找到 {n} 处自然，按距离从近到远。点列表或地图上的标记，可以看当地日出日落、天气和附近观景点。",
+      foundFallback:"<b>{label}</b> 周围 {km} km 内找到 {n} 处自然，按距离从近到远。注意：这是备用数据——常用数据服务连不上，以下是 Wikidata 收录的著名自然地标，可能不完整。点列表或地图上的标记，可以看当地日出日落、天气和附近观景点。",
       noneFound:"<b>{label}</b> 周围 {km} km 内没有查到有名字的自然要素，试试调大半径。",
+      noneFoundFallback:"<b>{label}</b> 周围 {km} km 内没有查到自然地标。注意：这是备用数据（Wikidata）——常用数据服务连不上，备用数据只收录著名地标，可能不完整。试试调大半径，或过一会儿再查。",
       locating:"正在定位「{q}」……",
       notFound:"没找到「{q}」。换个写法试试，比如加上国家或省份，或者直接输入坐标。",
       multi:"「{q}」有好几个地方，选一个：",
@@ -372,7 +375,7 @@
       candidatesLabel:"Place matches",
       mapLabel:"Map",
       mapFallback:"The map couldn't load on this device, but the list below still works — every place has its distance and a directions link.",
-      footer:'Nature features, viewpoints and place names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Nominatim search and Overpass queries; weather and sunrise/sunset data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Distances are straight-line; names, elevations and other details follow local map data and may be incomplete in remote areas.',
+      footer:'Nature features, viewpoints and place names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Nominatim search and Overpass queries; weather and sunrise/sunset data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; when the usual data service cannot be reached, backup data comes from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0). Distances are straight-line; names, elevations and other details follow local map data and may be incomplete in remote areas.',
       all:"All",
       statusInitial:"Pick a place to start. Data from OpenStreetMap, covering the whole world.",
       emptyNoCenterTitle:"Start by picking a place.",
@@ -388,9 +391,12 @@
       operator:"Managed by {name}",
       meters:"{n} m",
       loadingNature:"Looking for nature within {km} km of <b>{label}</b>… (a worldwide data query — this can take ten seconds or so)",
+      loadingFallback:"The usual data service can't be reached — switching to backup data (Wikidata) to look for well-known natural landmarks nearby…",
       queryFailed:"Query failed: the data service can't be reached right now. Try again in a bit, or change the radius.",
       found:"Found {n} natural places within {km} km of <b>{label}</b>, nearest first. Tap a list item or a map marker for local sunrise, sunset, weather and nearby viewpoints.",
+      foundFallback:"Found {n} natural places within {km} km of <b>{label}</b>, nearest first. Note: this is backup data — the usual data service can't be reached, so these are well-known natural landmarks from Wikidata and may be incomplete. Tap a list item or a map marker for local sunrise, sunset, weather and nearby viewpoints.",
       noneFound:"No named natural features found within {km} km of <b>{label}</b>. Try a larger radius.",
+      noneFoundFallback:"No natural landmarks found within {km} km of <b>{label}</b>. Note: this is backup data (Wikidata) — the usual data service can't be reached, and the backup only covers well-known landmarks, so it may be incomplete. Try a larger radius, or check again in a bit.",
       locating:"Locating “{q}”…",
       notFound:"Couldn't find “{q}”. Try a different spelling, add a country or region, or enter coordinates directly.",
       multi:"“{q}” matches a few places — pick one:",
@@ -483,10 +489,11 @@
     {zh:"因特拉肯",en:"Interlaken",lat:46.6863,lng:7.8632},
     {zh:"库斯科",en:"Cusco",lat:-13.5319,lng:-71.9675}
   ];
+  /* overpass-api.de now answers 406 and the kumi/private.coffee mirrors
+     return backend database errors, so use the z/lz4 instances instead. */
   var OVERPASS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter"
+    "https://z.overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter"
   ];
 
   function detectLang(){
@@ -976,22 +983,7 @@
       'nwr["tourism"="viewpoint"]' + at + ";" +
       'nwr["man_made"="observation_tower"]' + at + ";" +
       ");out center 200;";
-    var attempt = function(i){
-      if (i >= OVERPASS.length) {
-        if (state.detail === detail && detail.viewSeq === seq) {
-          detail.viewState = "error";
-          renderDetail();
-        }
-        return;
-      }
-      fetchWithTimeout(OVERPASS[i], {
-        method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
-        body:"data=" + encodeURIComponent(query)
-      }, 40000).then(function(res){
-        if (!res.ok) throw new Error("http " + res.status);
-        return res.json();
-      }).then(function(data){
+    overpassFetch(query).then(function(data){
         if (state.detail !== detail || detail.viewSeq !== seq) return;
         var seen = {}, out = [];
         (data.elements || []).forEach(function(el){
@@ -1015,9 +1007,12 @@
         detail.viewpoints = out.slice(0, 8);
         detail.viewState = "ok";
         render(); /* remount so the viewpoint markers appear on the map */
-      }).catch(function(){ attempt(i+1); });
-    };
-    attempt(0);
+    }).catch(function(){
+      if (state.detail === detail && detail.viewSeq === seq) {
+        detail.viewState = "error";
+        renderDetail();
+      }
+    });
   }
   function renderCandidates(){
     var box = $("candidates");
@@ -1124,60 +1119,173 @@
         function(e){ clearTimeout(timer); reject(e); });
     });
   }
+  /* Try each Overpass mirror in turn, retrying each one once before
+     moving on. Rejects only when every mirror has failed twice. A 200
+     response can still be an error page or carry a runtime-error remark,
+     so validate the payload, not just the status. */
+  function overpassFetch(query){
+    var attempt = function(mi, retriesLeft){
+      return fetchWithTimeout(OVERPASS[mi], {
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"data=" + encodeURIComponent(query)
+      }, 30000).then(function(res){
+        if (!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      }).then(function(data){
+        if (!data || !Array.isArray(data.elements)) throw new Error("bad overpass payload");
+        if (data.remark && /error/i.test(data.remark)) throw new Error(data.remark);
+        return data;
+      }).catch(function(err){
+        if (retriesLeft > 0) {
+          return new Promise(function(resolve){ setTimeout(resolve, 800); })
+            .then(function(){ return attempt(mi, retriesLeft - 1); });
+        }
+        if (mi + 1 < OVERPASS.length) return attempt(mi + 1, 1);
+        throw err;
+      });
+    };
+    return attempt(0, 1);
+  }
+  /* Backup when every Overpass mirror is unreachable: well-known natural
+     landmarks from Wikidata (mountains, lakes, waterfalls, national parks
+     and the like). Direct instance-of matching only — subclass traversal
+     makes the SPARQL query several times slower. */
+  var WIKIDATA_TYPES = {
+    Q8502:{cat:"peak"},            /* mountain */
+    Q8072:{cat:"volcano"},         /* volcano */
+    Q23397:{cat:"water", waterKey:"lake"},
+    Q131681:{cat:"water", waterKey:"reservoir"},
+    Q34038:{cat:"waterfall"},
+    Q46169:{cat:"park"},           /* national park */
+    Q179049:{cat:"reserve"},       /* nature reserve */
+    Q4421:{cat:"forest"},
+    Q35666:{cat:"glacier"},
+    Q35509:{cat:"cave"},
+    Q40080:{cat:"beach"},
+    Q39594:{cat:"bay"}
+  };
+  var WIKIDATA_CAT_PRIORITY = ["park","volcano","waterfall","glacier","peak",
+    "water","reserve","forest","beach","bay","cave"];
+  function wikidataFallback(center, radiusKm){
+    var values = Object.keys(WIKIDATA_TYPES).map(function(q){ return "wd:" + q; }).join(" ");
+    var sparql = "SELECT ?item ?coord ?type ?dist ?labelZh ?labelEn ?ele WHERE {" +
+      " SERVICE wikibase:around { ?item wdt:P625 ?coord." +
+      ' bd:serviceParam wikibase:center "Point(' + center.lng + " " + center.lat +
+        ')"^^geo:wktLiteral.' +
+      ' bd:serviceParam wikibase:radius "' + radiusKm + '".' +
+      " bd:serviceParam wikibase:distance ?dist. }" +
+      " ?item wdt:P31 ?type. VALUES ?type { " + values + " }" +
+      ' OPTIONAL { ?item rdfs:label ?labelZh. FILTER(LANG(?labelZh)="zh") }' +
+      ' OPTIONAL { ?item rdfs:label ?labelEn. FILTER(LANG(?labelEn)="en") }' +
+      " OPTIONAL { ?item wdt:P2044 ?ele. }" +
+      " } ORDER BY ?dist LIMIT 200";
+    var url = "https://query.wikidata.org/sparql?format=json&query=" +
+      encodeURIComponent(sparql);
+    return fetchWithTimeout(url, {headers:{"Accept":"application/sparql-results+json"}}, 60000)
+      .then(function(res){
+        if (!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      })
+      .then(function(data){
+        var bindings = (data && data.results && data.results.bindings) || [];
+        var byItem = {}, out = [];
+        bindings.forEach(function(b){
+          var item = b.item && b.item.value;
+          var type = b.type && b.type.value.split("/").pop();
+          var kind = WIKIDATA_TYPES[type];
+          var m = b.coord && /^Point\((-?[\d.]+) (-?[\d.]+)\)$/.exec(b.coord.value);
+          if (!item || !kind || !m) return;
+          var lng = parseFloat(m[1]), lat = parseFloat(m[2]);
+          var labelZh = b.labelZh && b.labelZh.value;
+          var labelEn = b.labelEn && b.labelEn.value;
+          var ele = b.ele ? parseFloat(b.ele.value) : null;
+          var existing = byItem[item];
+          if (existing) {
+            /* same landmark under several types: merge names/elevation,
+               keep the most specific category */
+            if (labelZh && !existing.tags["name:zh"]) existing.tags["name:zh"] = labelZh;
+            if (labelEn && !existing.tags["name:en"]) existing.tags["name:en"] = labelEn;
+            if (!existing.tags.name) {
+              existing.tags.name = existing.tags["name:en"] || existing.tags["name:zh"] || "";
+            }
+            if (existing.ele == null && ele != null && !isNaN(ele)) existing.ele = ele;
+            if (WIKIDATA_CAT_PRIORITY.indexOf(kind.cat) <
+                WIKIDATA_CAT_PRIORITY.indexOf(existing.cat)) {
+              existing.cat = kind.cat;
+              existing.waterKey = kind.waterKey || "";
+            }
+            return;
+          }
+          if (!labelZh && !labelEn) return;
+          var dist = haversineKm(center, {lat:lat, lng:lng});
+          var row = {
+            cat:kind.cat, lat:lat, lng:lng,
+            tags:{name:labelEn || labelZh, "name:zh":labelZh || "", "name:en":labelEn || ""},
+            ele:(ele != null && !isNaN(ele)) ? ele : null,
+            waterKey:kind.waterKey || "",
+            distKm:dist, dirIdx:bearingIdx(center, {lat:lat, lng:lng})
+          };
+          byItem[item] = row;
+          out.push(row);
+        });
+        out = out.filter(function(r){ return r.distKm <= radiusKm * 1.02; });
+        out.sort(function(a,b){ return a.distKm - b.distKm; });
+        return out.slice(0, 80);
+      });
+  }
   function loadNature(){
     if (!state.center || state.busy) return;
     state.busy = true;
     $("searchbtn").disabled = true;
-    setStatus("loadingNature", {label:"@center", km:state.radiusKm});
-    var query = overpassQuery(state.center, state.radiusKm);
-    var attempt = function(i){
-      if (i >= OVERPASS.length) {
-        state.busy = false; $("searchbtn").disabled = false;
-        setStatus("queryFailed", {}, true);
-        return;
+    var center = state.center, radiusKm = state.radiusKm;
+    setStatus("loadingNature", {label:"@center", km:radiusKm});
+    var finish = function(out, isFallback){
+      state.results = out;
+      state.cat = "all";
+      state.busy = false; $("searchbtn").disabled = false;
+      if (state.results.length) {
+        setStatus(isFallback ? "foundFallback" : "found",
+          {label:"@center", km:radiusKm, n:state.results.length});
+      } else {
+        setStatus(isFallback ? "noneFoundFallback" : "noneFound",
+          {label:"@center", km:radiusKm});
       }
-      fetchWithTimeout(OVERPASS[i], {
-        method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
-        body:"data=" + encodeURIComponent(query)
-      }, 40000).then(function(res){
-        if (!res.ok) throw new Error("http " + res.status);
-        return res.json();
-      }).then(function(data){
-        var seen = {}, out = [];
-        (data.elements || []).forEach(function(el){
-          var tags = el.tags || {};
-          var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
-          var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
-          if (lat == null || lng == null) return;
-          var cat = categorize(tags);
-          if (!cat) return;
-          var baseName = tags["name:zh"] || tags.name || tags["name:en"] || tags.int_name;
-          if (!baseName) return;
-          var key = cat + "|" + baseName.toLowerCase() + "|" + lat.toFixed(2) + "," + lng.toFixed(2);
-          if (seen[key]) return;
-          seen[key] = true;
-          var dist = haversineKm(state.center, {lat:lat,lng:lng});
-          out.push({
-            cat:cat, lat:lat, lng:lng, tags:tags,
-            ele: tags.ele ? parseFloat(tags.ele) : null,
-            waterKey: cat === "water" ? (tags.water || "") : "",
-            distKm: dist, dirIdx: bearingIdx(state.center, {lat:lat,lng:lng})
-          });
-        });
-        out.sort(function(a,b){ return a.distKm - b.distKm; });
-        state.results = out.slice(0, 80);
-        state.cat = "all";
-        state.busy = false; $("searchbtn").disabled = false;
-        if (state.results.length) {
-          setStatus("found", {label:"@center", km:state.radiusKm, n:state.results.length});
-        } else {
-          setStatus("noneFound", {label:"@center", km:state.radiusKm});
-        }
-        render();
-      }).catch(function(){ attempt(i+1); });
+      render();
     };
-    attempt(0);
+    overpassFetch(overpassQuery(center, radiusKm)).then(function(data){
+      var seen = {}, out = [];
+      (data.elements || []).forEach(function(el){
+        var tags = el.tags || {};
+        var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+        if (lat == null || lng == null) return;
+        var cat = categorize(tags);
+        if (!cat) return;
+        var baseName = tags["name:zh"] || tags.name || tags["name:en"] || tags.int_name;
+        if (!baseName) return;
+        var key = cat + "|" + baseName.toLowerCase() + "|" + lat.toFixed(2) + "," + lng.toFixed(2);
+        if (seen[key]) return;
+        seen[key] = true;
+        var dist = haversineKm(center, {lat:lat,lng:lng});
+        out.push({
+          cat:cat, lat:lat, lng:lng, tags:tags,
+          ele: tags.ele ? parseFloat(tags.ele) : null,
+          waterKey: cat === "water" ? (tags.water || "") : "",
+          distKm: dist, dirIdx: bearingIdx(center, {lat:lat,lng:lng})
+        });
+      });
+      out.sort(function(a,b){ return a.distKm - b.distKm; });
+      finish(out.slice(0, 80), false);
+    }).catch(function(){
+      setStatus("loadingFallback", {}, true);
+      return wikidataFallback(center, radiusKm).then(function(out){
+        finish(out, true);
+      });
+    }).catch(function(){
+      state.busy = false; $("searchbtn").disabled = false;
+      setStatus("queryFailed", {}, true);
+    });
   }
   function goTo(center){
     state.center = center;
